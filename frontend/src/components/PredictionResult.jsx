@@ -6,6 +6,7 @@ export default function PredictionResult({
   result,
   error,
   targetSign,
+  capturedPreview,
   onClear,
 }) {
   if (!result && !error) return null;
@@ -73,23 +74,44 @@ export default function PredictionResult({
         </span>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="relative w-20 h-20 rounded-md overflow-hidden bg-[#021c14] border border-[#E0FFC2]/40 flex-shrink-0">
-          {signInfo?.image ? (
-            <img
-              src={signInfo.image}
-              alt={`Detected sign ${label}`}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-2xl font-extrabold text-[#E0FFC2]">
+      <div className="flex items-center gap-3 sm:gap-4">
+        {/* Detected Sign Reference */}
+        <div className="flex flex-col items-center shrink-0">
+          <div className="relative w-16 sm:w-20 h-16 sm:h-20 rounded-md overflow-hidden bg-[#021c14] border border-[#E0FFC2]/40">
+            {signInfo?.image ? (
+              <img
+                src={signInfo.image}
+                alt={`Detected sign ${label}`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-2xl font-extrabold text-[#E0FFC2]">
+                {label}
+              </div>
+            )}
+            <span className="absolute bottom-0 inset-x-0 bg-[#064734]/95 text-[#E0FFC2] text-[9px] font-bold text-center py-0.5 uppercase tracking-wider">
               {label}
-            </div>
-          )}
-          <span className="absolute bottom-0 inset-x-0 bg-[#064734]/95 text-[#E0FFC2] text-[10px] font-bold text-center py-0.5 uppercase tracking-wider">
-            Sign {label}
-          </span>
+            </span>
+          </div>
+          <span className="text-[10px] text-white/70 mt-1 font-medium">Detected</span>
         </div>
+
+        {/* User's Evaluated Camera Crop */}
+        {capturedPreview && (
+          <div className="flex flex-col items-center shrink-0">
+            <div className="relative w-16 sm:w-20 h-16 sm:h-20 rounded-md overflow-hidden bg-[#021c14] border border-[#E0FFC2]/40">
+              <img
+                src={capturedPreview}
+                alt="Your camera crop"
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute bottom-0 inset-x-0 bg-[#064734]/95 text-[#E0FFC2] text-[9px] font-bold text-center py-0.5 uppercase tracking-wider">
+                You
+              </span>
+            </div>
+            <span className="text-[10px] text-white/70 mt-1 font-medium">Your Crop</span>
+          </div>
+        )}
 
         <div className="flex-1 space-y-2">
           <div className="flex items-baseline justify-between text-sm">

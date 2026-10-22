@@ -58,13 +58,16 @@ export default function WebcamCapture({
 
           {/* Hand Alignment Guide Box */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-64 h-64 relative border-2 border-dashed border-[#E0FFC2]/50 rounded-lg flex items-end justify-center pb-3">
+            <div className="w-64 h-64 relative border-2 border-dashed border-[#E0FFC2]/50 rounded-lg flex flex-col items-center justify-between p-2.5">
               <div className="absolute -top-0.5 -left-0.5 w-5 h-5 border-t-2 border-l-2 border-[#E0FFC2] rounded-tl-md"></div>
               <div className="absolute -top-0.5 -right-0.5 w-5 h-5 border-t-2 border-r-2 border-[#E0FFC2] rounded-tr-md"></div>
               <div className="absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-2 border-l-2 border-[#E0FFC2] rounded-bl-md"></div>
               <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-2 border-r-2 border-[#E0FFC2] rounded-br-md"></div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#064734] text-[#E0FFC2] border border-[#E0FFC2]/40 shadow-sm">
-                {targetSign ? `Frame hand for sign "${targetSign}"` : 'Align hand inside frame'}
+              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#064734]/95 text-[#E0FFC2] border border-[#E0FFC2]/40 shadow-sm">
+                {targetSign ? `Target: Sign "${targetSign}"` : 'Align hand here'}
+              </span>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#032b1f]/90 text-white/90 border border-white/20 shadow-sm">
+                Bring hand close to fill frame • Keep face out
               </span>
             </div>
           </div>

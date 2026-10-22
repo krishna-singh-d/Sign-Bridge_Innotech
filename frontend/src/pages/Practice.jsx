@@ -32,9 +32,14 @@ export default function Practice({
     setGuideImgError(false);
   };
 
+  const [capturedPreview, setCapturedPreview] = useState(null);
+
   // When user clicks "Check My Sign"
   const handleFrameCapture = async (blob) => {
     try {
+      if (blob.previewUrl) {
+        setCapturedPreview(blob.previewUrl);
+      }
       const result = await sendPrediction(blob);
       if (result && result.label) {
         recordPractice(result.label, result.score);
@@ -182,7 +187,11 @@ export default function Practice({
                 result={predictionResult}
                 error={predictionError}
                 targetSign={selectedSign}
-                onClear={resetPrediction}
+                capturedPreview={capturedPreview}
+                onClear={() => {
+                  resetPrediction();
+                  setCapturedPreview(null);
+                }}
               />
             </div>
           </div>

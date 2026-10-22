@@ -119,25 +119,38 @@ export function useWebcam() {
       if (options?.cropROI) {
         // Smart Hand ROI Crop:
         // Focus tightly on the center guide frame (70% of min dimension)
-        // This eliminates peripheral background clutter (walls, furniture, body)
-        const size = Math.round(Math.min(vw, vh) * 0.72);
+        const size = Math.round(Math.min(vw, vh) * 0.70);
         const sx = Math.max(0, Math.round((vw - size) / 2));
         const sy = Math.max(0, Math.round((vh - size) / 2));
 
         // High resolution square output for crisp neural feature extraction
         canvas.width = 320;
         canvas.height = 320;
+
+        // Mirror horizontally to match the user's mirrored camera preview
+        ctx.save();
+        ctx.translate(320, 0);
+        ctx.scale(-1, 1);
         ctx.drawImage(video, sx, sy, size, size, 0, 0, 320, 320);
+        ctx.restore();
       } else {
         canvas.width = vw;
         canvas.height = vh;
+        ctx.save();
+        ctx.translate(vw, 0);
+        ctx.scale(-1, 1);
         ctx.drawImage(video, 0, 0, vw, vh);
+        ctx.restore();
       }
+
+      // Generate preview URL for immediate user visual feedback
+      const previewUrl = canvas.toDataURL('image/jpeg', 0.85);
 
       // Convert to JPEG Blob with high quality
       canvas.toBlob(
         (blob) => {
           if (blob && blob.size > 0) {
+            blob.previewUrl = previewUrl;
             resolve(blob);
           } else {
             reject(new Error('Failed to capture frame from video feed.'));
