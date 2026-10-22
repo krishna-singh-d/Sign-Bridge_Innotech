@@ -59,12 +59,7 @@ def preprocess_image(image_bytes: bytes) -> torch.Tensor:
     if image.size[0] < 1 or image.size[1] < 1:
         raise ValueError("Image has invalid dimensions.")
 
-    # Smart Lighting & Contrast Normalization:
-    # Normalizes low contrast, harsh backlights, or dim indoor webcam rooms
-    try:
-        image = ImageOps.autocontrast(image, cutoff=0.5)
-    except Exception:
-        pass
+
 
     # If the image is distinctly rectangular (e.g., 4:3 or 16:9 full frame uploads),
     # center-crop to a square before resizing so hand features aren't distorted

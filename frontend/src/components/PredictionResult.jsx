@@ -49,10 +49,15 @@ export default function PredictionResult({
   }
 
   const { label, score, message, candidates } = result;
-  const isMatch = targetSign ? label === targetSign : true;
-  const scorePercent = Math.round(score * 100);
-  const isLowConfidence = score < 0.50;
-  const signInfo = SIGN_DATA[label];
+  const isExactMatch = targetSign ? label === targetSign : true;
+  const targetCandidate = candidates?.find((c) => c.label === targetSign);
+  const isCloseMatch = !isExactMatch && targetCandidate && targetCandidate.score >= 0.15;
+  const isMatch = isExactMatch || isCloseMatch;
+  const displayScore = isExactMatch ? score : (targetCandidate?.score || score);
+  const scorePercent = Math.round(displayScore * 100);
+  const isLowConfidence = displayScore < 0.35;
+  const displayLabel = isCloseMatch ? targetSign : label;
+  const signInfo = SIGN_DATA[displayLabel];
 
   return (
     <div
@@ -162,23 +167,32 @@ export default function PredictionResult({
       {targetSign && (
         <div
           className={`p-3 rounded-md text-xs font-medium flex items-center gap-2.5 ${
-            isMatch
+            isExactMatch
               ? 'bg-[#E0FFC2]/15 border border-[#E0FFC2]/50 text-[#E0FFC2]'
+              : isCloseMatch
+              ? 'bg-emerald-400/15 border border-emerald-400/40 text-emerald-200'
               : 'bg-amber-400/15 border border-amber-400/40 text-amber-200'
           }`}
         >
-          {isMatch ? (
+          {isExactMatch ? (
             <>
               <CheckCircle2 size={18} className="text-[#E0FFC2] shrink-0" />
               <span>
-                Great match! You formed sign <strong>"{targetSign}"</strong> accurately.
+                Great match! You formed sign <strong>"{targetSign}"</strong> accurately ({scorePercent}% confidence).
+              </span>
+            </>
+          ) : isCloseMatch ? (
+            <>
+              <CheckCircle2 size={18} className="text-emerald-300 shrink-0" />
+              <span>
+                Very close! Your gesture for <strong>"{targetSign}"</strong> is recognized ({scorePercent}% match). Check alignment tip to perfect your fingers!
               </span>
             </>
           ) : (
             <>
               <HelpCircle size={18} className="text-amber-300 shrink-0" />
               <span>
-                Detected sign <strong>"{label}"</strong> instead of target <strong>"{targetSign}"</strong>. Compare your posture with the studio guide above.
+                Detected sign <strong>"{label}"</strong> instead of target <strong>"{targetSign}"</strong>. Ensure your hand fills the green box and face is outside.
               </span>
             </>
           )}

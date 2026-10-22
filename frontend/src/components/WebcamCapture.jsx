@@ -66,8 +66,8 @@ export default function WebcamCapture({
               <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#064734]/95 text-[#E0FFC2] border border-[#E0FFC2]/40 shadow-sm">
                 {targetSign ? `Target: Sign "${targetSign}"` : 'Align hand here'}
               </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#032b1f]/90 text-white/90 border border-white/20 shadow-sm">
-                Bring hand close to fill frame • Keep face out
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded bg-[#032b1f]/95 text-[#E0FFC2] border border-[#E0FFC2]/30 shadow-md">
+                ✋ Fill box with hand • Keep face outside
               </span>
             </div>
           </div>

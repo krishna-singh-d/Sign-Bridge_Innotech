@@ -118,8 +118,8 @@ export function useWebcam() {
 
       if (options?.cropROI) {
         // Smart Hand ROI Crop:
-        // Focus tightly on the center guide frame (70% of min dimension)
-        const size = Math.round(Math.min(vw, vh) * 0.70);
+        // Focus tightly on the center guide frame (52% of min dimension) to isolate hand from face & background
+        const size = Math.round(Math.min(vw, vh) * 0.52);
         const sx = Math.max(0, Math.round((vw - size) / 2));
         const sy = Math.max(0, Math.round((vh - size) / 2));
 
