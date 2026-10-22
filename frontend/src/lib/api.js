@@ -5,7 +5,11 @@
  * API URL is configurable via VITE_API_URL environment variable.
  */
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// When VITE_API_URL is provided, use it. Otherwise, in production (unified deployment)
+// use relative path (''), or fallback to localhost:8000 for local development.
+const API_BASE = import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
+  ? import.meta.env.VITE_API_URL
+  : (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
 /**
  * Check backend health and model status.

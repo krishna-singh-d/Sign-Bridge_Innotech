@@ -160,6 +160,36 @@ npm run build
 
 ---
 
+## 🚀 Deployment Guide
+
+SignBridge can be deployed in two convenient ways:
+
+### Option A: Unified All-in-One (Recommended — Single URL)
+Deploy frontend, backend, and PyTorch AI model together as a single containerized web service.
+- **Platforms:** [Render](https://render.com) (Web Service with Docker) or [Hugging Face Spaces](https://huggingface.co/spaces) (Docker / CPU Basic).
+- **Advantages:** 1 single URL, automated free HTTPS (essential for webcam permissions), zero CORS setup.
+- **How to deploy on Render:**
+  1. Push your repository to GitHub.
+  2. In Render Dashboard, click **New +** -> **Web Service**.
+  3. Connect `https://github.com/krishna-singh-d/Sign-Bridge_Innotech`.
+  4. Select **Docker** environment (it automatically detects `Dockerfile` and `render.yaml`).
+  5. Click **Deploy Web Service**. You will receive an `https://signbridge.onrender.com` URL.
+
+### Option B: Decoupled Deployment (Global CDN Frontend + Python API)
+Deploy the frontend static SPA to a CDN and the FastAPI backend to a Python host.
+- **Frontend on Vercel:**
+  1. Import GitHub repository in [Vercel](https://vercel.com).
+  2. Set **Root Directory** to `frontend`.
+  3. Add Environment Variable: `VITE_API_URL=https://your-backend.onrender.com`.
+  4. Deploy to get `https://your-app.vercel.app`.
+- **Backend on Render:**
+  1. In Render Dashboard, click **New +** -> **Web Service**.
+  2. Build Command: `pip install -r backend/requirements.txt`
+  3. Start Command: `PYTHONPATH=backend uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+  4. Add Environment Variable: `FRONTEND_ORIGIN=https://your-app.vercel.app`.
+
+---
+
 ## 📚 Linguistic Standards & Ethical AI Disclaimer
 
 - **Standard Reference:** Checked against the [Indian Sign Language Research and Training Centre (ISLRTC)](https://islrtc.nic.in/) official fingerspelling guidelines.

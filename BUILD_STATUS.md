@@ -44,8 +44,8 @@ Innotech/
 │
 ├── artifacts/                    # Model checkpoint repository
 │   ├── .gitkeep
-│   ├── model.pth                 # (Exported from Colab ~9 MB)
-│   └── class_mapping.json        # (Exported from Colab ~1 KB)
+│   ├── model.pth                 # (Exported from Colab)
+│   └── class_mapping.json        # (Exported from Colab)
 │
 ├── research/
 │   ├── DATASET_CARD.md           # Dataset sources, composition, ISLRTC standard
