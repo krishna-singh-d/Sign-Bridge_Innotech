@@ -1,0 +1,4 @@
+# This directory holds trained model artifacts
+# After running the Colab training notebook, place these files here:
+# - model.pth
+# - class_mapping.json

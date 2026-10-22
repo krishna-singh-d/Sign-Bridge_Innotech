@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #064734;
+  --color-forest-dark: #032b1f;
+  --color-forest-deep: #021c14;
+  --color-forest-light: #0a5c43;
+  --color-forest-surface: #053b2b;
+
+  --color-lime: #E0FFC2;
+  --color-lime-muted: #c7f29b;
+  --color-lime-light: #f2ffe6;
+  --color-lime-dim: rgba(224, 255, 194, 0.12);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #064734;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar matching forest & lime palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #032b1f;
+}
+::-webkit-scrollbar-thumb {
+  background: #0a5c43;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E0FFC2;
+}
+
+/* Camera mirror effect */
+.mirror-mode {
+  transform: scaleX(-1);
+}
