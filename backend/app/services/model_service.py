@@ -65,34 +65,44 @@ class ModelService:
 
             # Auto-detect architecture from state_dict keys
             keys = list(state_dict.keys())
-            is_resnet = any(k.startswith("model.layer") or k.startswith("model.conv1") or k.startswith("layer") for k in keys)
+            has_model_prefix = any(k.startswith("model.") for k in keys)
+            clean_state_dict = {
+                (k[6:] if k.startswith("model.") else k): v
+                for k, v in state_dict.items()
+            }
+            clean_keys = list(clean_state_dict.keys())
+
+            is_resnet = any(
+                k.startswith("layer") or k.startswith("conv1") for k in clean_keys
+            )
 
             if is_resnet:
-                # ResNet-18 architecture with 2-stage MLP classifier
-                class ResNet18SignClassifier(torch.nn.Module):
-                    def __init__(self, n_classes: int):
-                        super().__init__()
-                        self.model = models.resnet18(weights=None)
-                        num_features = self.model.fc.in_features
-                        self.model.fc = torch.nn.Sequential(
-                            torch.nn.Dropout(0.5),
-                            torch.nn.Linear(num_features, 512),
-                            torch.nn.ReLU(),
-                            torch.nn.Dropout(0.3),
-                            torch.nn.Linear(512, n_classes),
-                        )
-
-                    def forward(self, x):
-                        return self.model(x)
-
-                model = ResNet18SignClassifier(num_classes)
+                model = models.resnet18(weights=None)
+                num_features = model.fc.in_features
+                if "fc.4.weight" in clean_state_dict or "fc.3.weight" in clean_state_dict:
+                    # 2-stage MLP classifier head
+                    hidden_dim = (
+                        clean_state_dict["fc.1.weight"].shape[0]
+                        if "fc.1.weight" in clean_state_dict
+                        else 512
+                    )
+                    model.fc = torch.nn.Sequential(
+                        torch.nn.Dropout(0.5),
+                        torch.nn.Linear(num_features, hidden_dim),
+                        torch.nn.ReLU(),
+                        torch.nn.Dropout(0.3),
+                        torch.nn.Linear(hidden_dim, num_classes),
+                    )
+                else:
+                    # Single linear classifier head
+                    model.fc = torch.nn.Linear(num_features, num_classes)
                 logger.info("Instantiated ResNet-18 sign classification architecture.")
             else:
                 # MobileNetV2 architecture
                 model = models.mobilenet_v2(weights=None)
-                if "classifier.5.weight" in state_dict:
+                if "classifier.5.weight" in clean_state_dict or "classifier.4.weight" in clean_state_dict:
                     # Multi-layer classifier head
-                    hidden_dim = state_dict["classifier.1.weight"].shape[0]
+                    hidden_dim = clean_state_dict["classifier.1.weight"].shape[0]
                     model.classifier = torch.nn.Sequential(
                         torch.nn.Dropout(p=0.3),
                         torch.nn.Linear(model.last_channel, hidden_dim),
@@ -108,7 +118,7 @@ class ModelService:
                     )
                 logger.info("Instantiated MobileNetV2 sign classification architecture.")
 
-            model.load_state_dict(state_dict)
+            model.load_state_dict(clean_state_dict)
             model.eval()
 
             self.model = model
